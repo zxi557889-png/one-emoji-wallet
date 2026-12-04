@@ -15,6 +15,8 @@ def main():
     line = LINE.strip()
     assert 1 <= len(line) <= 280, f"line must be 1-280 characters, got {len(line)}"
     assert "\n" not in line, "entry must be a single line"
+    # Exactly one emoji: no letters, digits or spaces may sneak in.
+    assert not any(c.isalnum() or c.isspace() for c in line), "entry must be exactly one emoji"
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(line)
 
